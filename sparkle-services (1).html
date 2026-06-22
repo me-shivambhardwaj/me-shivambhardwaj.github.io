@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sparkle & Serve — Home Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --teal: #1D9E75;
+    --teal-light: #E1F5EE;
+    --teal-dark: #085041;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --coral: #D85A30;
+    --coral-light: #FAECE7;
+    --gray: #5F5E5A;
+    --gray-light: #F1EFE8;
+    --text: #1a1a1a;
+    --text-muted: #6b6b6b;
+    --white: #ffffff;
+    --border: rgba(0,0,0,0.1);
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: #fff;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(255,255,255,0.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(8px);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 6vw;
+    height: 64px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--teal-dark);
+    text-decoration: none;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { color: var(--coral); }
+  .nav-links { display: flex; gap: 28px; list-style: none; align-items: center; }
+  .nav-links a {
+    text-decoration: none; color: var(--gray);
+    font-size: 14px; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--teal); }
+  .nav-cta {
+    background: var(--teal); color: white;
+    border: none; border-radius: 8px;
+    padding: 10px 22px; font-size: 14px; font-weight: 600;
+    cursor: pointer; transition: background .2s;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: var(--teal-dark); }
+  .hamburger { display: none; flex-direction: column; gap: 4px; cursor: pointer; background: none; border: none; padding: 4px; }
+  .hamburger span { width: 22px; height: 2px; background: var(--text); border-radius: 2px; display: block; transition: .3s; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #E1F5EE 0%, #fff7f0 60%, #FAECE7 100%);
+    padding: 96px 6vw 80px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 64px;
+    align-items: center; min-height: 80vh;
+  }
+  .hero-eyebrow {
+    display: inline-block;
+    background: var(--teal-light); color: var(--teal-dark);
+    font-size: 12px; font-weight: 600; letter-spacing: .08em;
+    text-transform: uppercase; padding: 6px 14px; border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(36px, 4.5vw, 58px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--teal-dark); margin-bottom: 20px;
+  }
+  .hero h1 em { color: var(--coral); font-style: normal; }
+  .hero p { font-size: 18px; color: var(--gray); max-width: 500px; margin-bottom: 36px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: white; border: none;
+    border-radius: 8px; padding: 14px 28px; font-size: 15px;
+    font-weight: 600; cursor: pointer; transition: all .2s;
+    text-decoration: none; display: inline-block;
+  }
+  .btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent; color: var(--teal);
+    border: 2px solid var(--teal); border-radius: 8px;
+    padding: 13px 28px; font-size: 15px; font-weight: 600;
+    cursor: pointer; transition: all .2s; text-decoration: none;
+    display: inline-block;
+  }
+  .btn-outline:hover { background: var(--teal-light); }
+
+  /* Trust badges in hero */
+  .hero-trust { display: flex; gap: 24px; margin-top: 40px; flex-wrap: wrap; }
+  .trust-item { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+  .trust-icon { width: 32px; height: 32px; background: var(--white); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 16px; box-shadow: 0 2px 8px rgba(0,0,0,.1); }
+
+  /* Hero visual cards */
+  .hero-visual { position: relative; }
+  .hero-cards-stack { position: relative; }
+  .hero-card {
+    background: white; border-radius: 16px;
+    padding: 24px; box-shadow: 0 8px 40px rgba(0,0,0,.10);
+    margin-bottom: 16px;
+  }
+  .hero-card-header { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .hero-card-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+  .hero-card-icon.food { background: #FFF3E0; }
+  .hero-card-icon.clean { background: #E3F2FD; }
+  .hero-card-icon.wash { background: #F3E5F5; }
+  .hero-card h3 { font-size: 15px; font-weight: 600; color: var(--text); }
+  .hero-card p { font-size: 13px; color: var(--text-muted); }
+  .card-row { display: flex; justify-content: space-between; align-items: center; }
+  .price-tag { font-size: 18px; font-weight: 700; color: var(--teal); }
+  .time-tag { font-size: 12px; background: var(--teal-light); color: var(--teal-dark); padding: 4px 10px; border-radius: 100px; font-weight: 500; }
+  .status-dot { width: 8px; height: 8px; background: #4CAF50; border-radius: 50%; display: inline-block; margin-right: 5px; }
+  .avail-tag { font-size: 12px; color: #2E7D32; font-weight: 500; }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    background: var(--teal-dark);
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 0;
+  }
+  .stat-item {
+    padding: 32px 48px; text-align: center;
+    border-right: 1px solid rgba(255,255,255,.15);
+    flex: 1; min-width: 160px;
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 36px; color: white; font-weight: 700; }
+  .stat-label { font-size: 13px; color: rgba(255,255,255,.65); margin-top: 4px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 80px 6vw; }
+  .section-label {
+    font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3.5vw, 42px); font-weight: 700;
+    line-height: 1.2; color: var(--teal-dark);
+    margin-bottom: 16px;
+  }
+  .section-sub { font-size: 17px; color: var(--text-muted); max-width: 560px; }
+  .section-head { margin-bottom: 52px; }
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin: 0 auto; }
+
+  /* ── SERVICES ── */
+  .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+  .service-card {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; transition: transform .25s, box-shadow .25s;
+    background: white;
+  }
+  .service-card:hover { transform: translateY(-4px); box-shadow: 0 20px 60px rgba(0,0,0,.1); }
+  .service-card-img {
+    height: 180px; display: flex; align-items: center; justify-content: center;
+    font-size: 64px; position: relative; overflow: hidden;
+  }
+  .service-card-img.food-bg { background: linear-gradient(135deg, #FFF8F0, #FFF0E0); }
+  .service-card-img.clean-bg { background: linear-gradient(135deg, #F0F8FF, #E0F0FF); }
+  .service-card-img.wash-bg { background: linear-gradient(135deg, #F5F0FF, #EDE0FF); }
+  .service-badge {
+    position: absolute; top: 14px; right: 14px;
+    font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
+    padding: 5px 12px; border-radius: 100px;
+  }
+  .badge-food { background: #FFF3E0; color: #E65100; }
+  .badge-clean { background: #E3F2FD; color: #1565C0; }
+  .badge-wash { background: #F3E5F5; color: #6A1B9A; }
+  .service-body { padding: 24px; }
+  .service-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; color: var(--teal-dark); }
+  .service-desc { font-size: 14px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.7; }
+  .service-meta { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .service-price { font-size: 26px; font-weight: 800; color: var(--teal); }
+  .service-price small { font-size: 13px; font-weight: 400; color: var(--text-muted); }
+  .service-time { font-size: 13px; color: var(--text-muted); display: flex; align-items: center; gap: 5px; }
+  .service-features { list-style: none; margin-bottom: 24px; }
+  .service-features li { font-size: 14px; color: var(--gray); padding: 5px 0; display: flex; align-items: center; gap: 10px; }
+  .check { color: var(--teal); font-weight: 700; font-size: 16px; }
+  .btn-book {
+    width: 100%; background: var(--teal); color: white;
+    border: none; border-radius: 8px; padding: 13px;
+    font-size: 15px; font-weight: 600; cursor: pointer;
+    transition: background .2s;
+  }
+  .btn-book:hover { background: var(--teal-dark); }
+  .btn-book.coral { background: var(--coral); }
+  .btn-book.coral:hover { background: #B04525; }
+  .btn-book.purple { background: #7F77DD; }
+  .btn-book.purple:hover { background: #534AB7; }
+
+  /* ── PRICING ── */
+  #pricing { background: var(--gray-light); }
+  .pricing-tabs { display: flex; gap: 8px; margin-bottom: 40px; background: white; padding: 6px; border-radius: 10px; width: fit-content; }
+  .ptab {
+    padding: 10px 24px; border-radius: 7px; font-size: 14px;
+    font-weight: 500; cursor: pointer; border: none; background: transparent;
+    color: var(--text-muted); transition: all .2s;
+  }
+  .ptab.active { background: var(--teal); color: white; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
+  .pricing-card {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 28px 24px;
+    transition: transform .25s, box-shadow .25s; position: relative;
+  }
+  .pricing-card:hover { transform: translateY(-3px); box-shadow: 0 16px 48px rgba(0,0,0,.1); }
+  .pricing-card.featured {
+    border-color: var(--teal); border-width: 2px;
+  }
+  .popular-badge {
+    position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+    background: var(--teal); color: white;
+    font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    padding: 5px 18px; border-radius: 100px; white-space: nowrap;
+  }
+  .plan-name { font-size: 15px; font-weight: 600; color: var(--text-muted); margin-bottom: 6px; }
+  .plan-price { font-family: 'Playfair Display', serif; font-size: 40px; font-weight: 700; color: var(--teal-dark); }
+  .plan-price sup { font-size: 18px; vertical-align: top; margin-top: 8px; display: inline-block; }
+  .plan-price .per { font-size: 14px; color: var(--text-muted); font-family: 'Inter', sans-serif; font-weight: 400; }
+  .plan-desc { font-size: 13px; color: var(--text-muted); margin: 10px 0 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .plan-features { list-style: none; margin-bottom: 28px; }
+  .plan-features li { font-size: 14px; color: var(--gray); padding: 7px 0; display: flex; align-items: flex-start; gap: 10px; }
+  .btn-plan {
+    width: 100%; padding: 12px; border-radius: 8px;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    border: 1.5px solid var(--teal); background: transparent;
+    color: var(--teal); transition: all .2s;
+  }
+  .btn-plan:hover { background: var(--teal-light); }
+  .btn-plan.primary-btn { background: var(--teal); color: white; border-color: var(--teal); }
+  .btn-plan.primary-btn:hover { background: var(--teal-dark); }
+
+  /* ── HOW IT WORKS ── */
+  .how-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 32px; }
+  .how-step { text-align: center; }
+  .step-num {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--teal-light); color: var(--teal-dark);
+    font-size: 22px; font-weight: 800; display: flex; align-items: center;
+    justify-content: center; margin: 0 auto 18px;
+    font-family: 'Playfair Display', serif;
+  }
+  .how-step h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--teal-dark); }
+  .how-step p { font-size: 14px; color: var(--text-muted); }
+  .how-connector { display: flex; align-items: center; justify-content: center; color: var(--border); font-size: 24px; margin-top: -4px; }
+
+  /* ── BOOK FORM ── */
+  #book { background: linear-gradient(135deg, var(--teal-dark) 0%, #0F6E56 100%); }
+  #book .section-label { color: rgba(255,255,255,.6); }
+  #book .section-title { color: white; }
+  #book .section-sub { color: rgba(255,255,255,.75); }
+  .book-wrap { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+  .book-perks { margin-top: 32px; }
+  .perk { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 24px; }
+  .perk-icon { width: 40px; height: 40px; border-radius: 8px; background: rgba(255,255,255,.12); display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0; }
+  .perk-text h4 { font-size: 15px; font-weight: 600; color: white; margin-bottom: 4px; }
+  .perk-text p { font-size: 13px; color: rgba(255,255,255,.7); }
+  .book-form {
+    background: white; border-radius: 20px;
+    padding: 40px; box-shadow: 0 32px 80px rgba(0,0,0,.2);
+  }
+  .book-form h3 { font-size: 20px; font-weight: 700; color: var(--teal-dark); margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-muted); margin-bottom: 7px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; border: 1.5px solid #e5e5e5; border-radius: 8px;
+    padding: 11px 14px; font-size: 14px; font-family: 'Inter', sans-serif;
+    color: var(--text); background: white; transition: border-color .2s;
+    appearance: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { outline: none; border-color: var(--teal); }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-submit {
+    width: 100%; background: var(--teal); color: white;
+    border: none; border-radius: 8px; padding: 15px;
+    font-size: 16px; font-weight: 700; cursor: pointer;
+    transition: background .2s; margin-top: 8px;
+  }
+  .form-submit:hover { background: var(--teal-dark); }
+  .service-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    padding: 8px 16px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    border: 1.5px solid #e5e5e5; background: white;
+    color: var(--text-muted); transition: all .2s;
+  }
+  .chip.selected { border-color: var(--teal); background: var(--teal-light); color: var(--teal-dark); }
+  .chip:hover { border-color: var(--teal); }
+
+  /* ── TESTIMONIALS ── */
+  #reviews { background: #FAFAF8; }
+  .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+  .review-card {
+    background: white; border-radius: var(--radius);
+    border: 1px solid var(--border); padding: 28px 24px;
+  }
+  .stars { color: #FFA726; font-size: 16px; margin-bottom: 14px; letter-spacing: 2px; }
+  .review-text { font-size: 15px; color: var(--gray); line-height: 1.7; margin-bottom: 20px; font-style: italic; }
+  .reviewer { display: flex; align-items: center; gap: 12px; }
+  .avatar {
+    width: 42px; height: 42px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: white;
+    flex-shrink: 0;
+  }
+  .reviewer-info strong { font-size: 14px; color: var(--text); display: block; }
+  .reviewer-info span { font-size: 12px; color: var(--text-muted); }
+  .service-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; padding: 3px 10px; border-radius: 100px; margin-left: auto; }
+  .reviewer { justify-content: space-between; align-items: center; }
+
+  /* ── FAQ ── */
+  .faq-list { max-width: 760px; margin: 0 auto; }
+  .faq-item {
+    border-bottom: 1px solid var(--border); padding: 20px 0;
+  }
+  .faq-q {
+    font-size: 16px; font-weight: 600; color: var(--teal-dark);
+    cursor: pointer; display: flex; justify-content: space-between;
+    align-items: center; gap: 16px; background: none; border: none;
+    text-align: left; width: 100%; padding: 0;
+  }
+  .faq-icon { font-size: 22px; color: var(--teal); flex-shrink: 0; transition: transform .3s; }
+  .faq-a { font-size: 15px; color: var(--text-muted); line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height .4s ease, padding .3s; }
+  .faq-item.open .faq-a { max-height: 300px; padding-top: 12px; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--teal-dark); color: rgba(255,255,255,.75);
+    padding: 60px 6vw 30px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 48px; }
+  .footer-brand .nav-logo { margin-bottom: 14px; display: block; }
+  .footer-brand p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,.6); max-width: 280px; }
+  .footer-col h4 { color: white; font-size: 14px; font-weight: 700; margin-bottom: 16px; }
+  .footer-col ul { list-style: none; }
+  .footer-col ul li { margin-bottom: 10px; }
+  .footer-col ul a { color: rgba(255,255,255,.6); text-decoration: none; font-size: 14px; transition: color .2s; }
+  .footer-col ul a:hover { color: white; }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12); padding-top: 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom a { color: rgba(255,255,255,.6); text-decoration: none; }
+  .social-links { display: flex; gap: 16px; }
+  .social-btn {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,.1); display: flex; align-items: center;
+    justify-content: center; font-size: 16px; color: white;
+    text-decoration: none; transition: background .2s;
+  }
+  .social-btn:hover { background: rgba(255,255,255,.2); }
+
+  /* ── TOAST NOTIFICATION ── */
+  #toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--teal-dark); color: white;
+    padding: 16px 24px; border-radius: 10px;
+    font-size: 15px; font-weight: 500;
+    box-shadow: 0 8px 32px rgba(0,0,0,.25);
+    transform: translateY(120px); opacity: 0;
+    transition: all .4s ease; z-index: 999;
+    max-width: 340px;
+  }
+  #toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── MOBILE NAV ── */
+  .mobile-nav {
+    display: none; position: fixed; top: 64px; left: 0; right: 0;
+    background: white; border-bottom: 1px solid var(--border);
+    padding: 20px 6vw; flex-direction: column; gap: 16px; z-index: 99;
+    box-shadow: 0 8px 32px rgba(0,0,0,.1);
+  }
+  .mobile-nav.open { display: flex; }
+  .mobile-nav a { color: var(--text); text-decoration: none; font-size: 16px; font-weight: 500; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding: 60px 6vw; min-height: auto; }
+    .hero-visual { display: none; }
+    .book-wrap { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .stat-item { padding: 24px 20px; }
+    .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="#" class="nav-logo">Sparkle<span>&</span>Serve</a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#how">How it Works</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#book" class="nav-cta">Book Now</a></li>
+  </ul>
+  <button class="hamburger" onclick="toggleMobileNav()" aria-label="Toggle menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#services" onclick="closeMobileNav()">Services</a>
+  <a href="#pricing" onclick="closeMobileNav()">Pricing</a>
+  <a href="#how" onclick="closeMobileNav()">How it Works</a>
+  <a href="#reviews" onclick="closeMobileNav()">Reviews</a>
+  <a href="#faq" onclick="closeMobileNav()">FAQ</a>
+  <a href="#book" class="nav-cta" style="width:fit-content" onclick="closeMobileNav()">Book Now</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">✦ Trusted by 12,000+ happy homes</div>
+    <h1>Your Home, <em>Perfectly</em> Taken Care Of</h1>
+    <p>Professional cooking, sparkling clean rooms, and gleaming washrooms — all booked in under 2 minutes, starting from ₹299.</p>
+    <div class="hero-actions">
+      <a href="#book" class="btn-primary">Book a Service →</a>
+      <a href="#services" class="btn-outline">See All Services</a>
+    </div>
+    <div class="hero-trust">
+      <div class="trust-item"><div class="trust-icon">✅</div> Background-verified</div>
+      <div class="trust-item"><div class="trust-icon">🔒</div> 100% insured</div>
+      <div class="trust-item"><div class="trust-icon">⭐</div> 4.9/5 rating</div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-cards-stack">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-icon food">🍳</div>
+          <div>
+            <h3>Home-style Cooking</h3>
+            <p>2-person lunch + dinner</p>
+          </div>
+        </div>
+        <div class="card-row">
+          <div>
+            <div class="price-tag">₹599</div>
+            <div style="font-size:12px;color:#999">Starting price</div>
+          </div>
+          <div class="time-tag">⏱ 2 hrs</div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-icon clean">🧹</div>
+          <div>
+            <h3>Deep House Cleaning</h3>
+            <p>2BHK full sweep + mop</p>
+          </div>
+        </div>
+        <div class="card-row">
+          <div>
+            <div class="price-tag">₹799</div>
+            <div style="font-size:12px;color:#999">Starting price</div>
+          </div>
+          <div class="time-tag">⏱ 3 hrs</div>
+        </div>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <div class="hero-card-icon wash">🚿</div>
+          <div>
+            <h3>Washroom Sanitisation</h3>
+            <p>Deep clean + disinfect</p>
+          </div>
+        </div>
+        <div class="card-row">
+          <div>
+            <div class="price-tag">₹299</div>
+            <div style="font-size:12px;color:#999">Starting price</div>
+          </div>
+          <div class="time-tag">⏱ 45 min</div>
+        </div>
+      </div>
+
+      <div style="display:flex;align-items:center;gap:8px;padding:12px 16px;background:white;border-radius:10px;box-shadow:0 4px 16px rgba(0,0,0,.08);">
+        <span class="status-dot"></span>
+        <span class="avail-tag">Next available slot: <strong>Today, 3:00 PM</strong></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item"><div class="stat-num">12K+</div><div class="stat-label">Happy Customers</div></div>
+  <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Average Rating</div></div>
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Verified Experts</div></div>
+  <div class="stat-item"><div class="stat-num">3 Cities</div><div class="stat-label">Serving Delhi, Mumbai, Bengaluru</div></div>
+  <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">Satisfaction Rate</div></div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-head">
+    <div class="section-label">What We Offer</div>
+    <h2 class="section-title">Services designed for busy households</h2>
+    <p class="section-sub">All professionals are trained, verified, and fully insured. Your comfort is our guarantee.</p>
+  </div>
+
+  <div class="services-grid">
+
+    <!-- COOKING -->
+    <div class="service-card">
+      <div class="service-card-img food-bg">
+        🍛
+        <span class="service-badge badge-food">Most Popular</span>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Home Cooking</div>
+        <div class="service-desc">Freshly prepared home-style meals by trained cooks. We handle the prep, cooking, and basic cleanup after.</div>
+        <div class="service-meta">
+          <div>
+            <div class="service-price">₹599 <small>onwards</small></div>
+          </div>
+          <div class="service-time">⏱ Starts in 2 hrs</div>
+        </div>
+        <ul class="service-features">
+          <li><span class="check">✓</span> Breakfast, lunch, or dinner</li>
+          <li><span class="check">✓</span> Vegetarian & non-veg options</li>
+          <li><span class="check">✓</span> Groceries arranged on request</li>
+          <li><span class="check">✓</span> Special diet menus (Jain, low-oil)</li>
+          <li><span class="check">✓</span> Utensil wash included</li>
+        </ul>
+        <button class="btn-book coral" onclick="openBookForm('Cooking')">Book a Cook →</button>
+      </div>
+    </div>
+
+    <!-- CLEANING -->
+    <div class="service-card">
+      <div class="service-card-img clean-bg">
+        🧹
+        <span class="service-badge badge-clean">Best Value</span>
+      </div>
+      <div class="service-body">
+        <div class="service-name">House Deep Cleaning</div>
+        <div class="service-desc">Comprehensive room-to-room cleaning including dusting, sweeping, mopping, and kitchen surface wipe-down.</div>
+        <div class="service-meta">
+          <div>
+            <div class="service-price">₹799 <small>onwards</small></div>
+          </div>
+          <div class="service-time">⏱ Starts in 3 hrs</div>
+        </div>
+        <ul class="service-features">
+          <li><span class="check">✓</span> 1BHK to 4BHK covered</li>
+          <li><span class="check">✓</span> All cleaning supplies included</li>
+          <li><span class="check">✓</span> Sofa & upholstery wipe-down</li>
+          <li><span class="check">✓</span> Kitchen appliance exterior clean</li>
+          <li><span class="check">✓</span> Free re-clean if not satisfied</li>
+        </ul>
+        <button class="btn-book" onclick="openBookForm('House Cleaning')">Book Cleaning →</button>
+      </div>
+    </div>
+
+    <!-- WASHROOM -->
+    <div class="service-card">
+      <div class="service-card-img wash-bg">
+        🚿
+        <span class="service-badge badge-wash">Quick Book</span>
+      </div>
+      <div class="service-body">
+        <div class="service-name">Washroom Sanitisation</div>
+        <div class="service-desc">Hospital-grade disinfection for bathrooms and toilets. Lime scale removal, floor scrub, and odour treatment.</div>
+        <div class="service-meta">
+          <div>
+            <div class="service-price">₹299 <small>onwards</small></div>
+          </div>
+          <div class="service-time">⏱ Starts in 45 min</div>
+        </div>
+        <ul class="service-features">
+          <li><span class="check">✓</span> Floor, tiles & grout scrub</li>
+          <li><span class="check">✓</span> Commode & basin disinfection</li>
+          <li><span class="check">✓</span> Lime scale & rust removal</li>
+          <li><span class="check">✓</span> Odour neutraliser treatment</li>
+          <li><span class="check">✓</span> Showerhead & tap descale</li>
+        </ul>
+        <button class="btn-book purple" onclick="openBookForm('Washroom Cleaning')">Book Washroom Clean →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="section-head text-center">
+    <div class="section-label">Transparent Pricing</div>
+    <h2 class="section-title">Simple, no-surprise pricing</h2>
+    <p class="section-sub">No hidden fees. What you see is what you pay.</p>
+  </div>
+
+  <div style="display:flex;justify-content:center;margin-bottom:40px;">
+    <div class="pricing-tabs">
+      <button class="ptab active" onclick="showPricing('cooking',this)">🍳 Cooking</button>
+      <button class="ptab" onclick="showPricing('cleaning',this)">🧹 Cleaning</button>
+      <button class="ptab" onclick="showPricing('washroom',this)">🚿 Washroom</button>
+    </div>
+  </div>
+
+  <div id="pricing-cooking" class="pricing-panel pricing-grid">
+    <div class="pricing-card">
+      <div class="plan-name">Basic Meal</div>
+      <div class="plan-price"><sup>₹</sup>599<span class="per"> /visit</span></div>
+      <p class="plan-desc">1–2 people, single meal (lunch or dinner)</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> 2 sabzis + dal + rice/roti</li>
+        <li><span class="check">✓</span> 1.5 hrs cook time</li>
+        <li><span class="check">✓</span> Basic utensil wash</li>
+        <li><span class="check">✓</span> 1 cook</li>
+      </ul>
+      <button class="btn-plan" onclick="openBookForm('Cooking - Basic')">Book Basic</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="popular-badge">⭐ Most Popular</div>
+      <div class="plan-name">Family Package</div>
+      <div class="plan-price"><sup>₹</sup>999<span class="per"> /visit</span></div>
+      <p class="plan-desc">3–5 people, full day (lunch + dinner)</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> 3 sabzis + dal + raita + rice/roti</li>
+        <li><span class="check">✓</span> Breakfast option available</li>
+        <li><span class="check">✓</span> 3 hrs cook time</li>
+        <li><span class="check">✓</span> Full utensil & platform wash</li>
+        <li><span class="check">✓</span> Special diet on request</li>
+      </ul>
+      <button class="btn-plan primary-btn" onclick="openBookForm('Cooking - Family')">Book Family Pack</button>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Monthly Cook</div>
+      <div class="plan-price"><sup>₹</sup>5,999<span class="per"> /month</span></div>
+      <p class="plan-desc">Daily cooking, 26 visits per month</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Up to 5 people</li>
+        <li><span class="check">✓</span> Flexible menu each day</li>
+        <li><span class="check">✓</span> Dedicated cook assigned</li>
+        <li><span class="check">✓</span> Grocery planning included</li>
+        <li><span class="check">✓</span> ₹230 per day — save 15%</li>
+      </ul>
+      <button class="btn-plan" onclick="openBookForm('Cooking - Monthly')">Book Monthly</button>
+    </div>
+  </div>
+
+  <div id="pricing-cleaning" class="pricing-panel pricing-grid" style="display:none">
+    <div class="pricing-card">
+      <div class="plan-name">1 BHK Clean</div>
+      <div class="plan-price"><sup>₹</sup>799<span class="per"> /visit</span></div>
+      <p class="plan-desc">Full deep clean for 1BHK apartment</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Dusting, sweep & mop</li>
+        <li><span class="check">✓</span> Kitchen surface clean</li>
+        <li><span class="check">✓</span> 2–3 hrs duration</li>
+        <li><span class="check">✓</span> Supplies included</li>
+      </ul>
+      <button class="btn-plan" onclick="openBookForm('Cleaning - 1BHK')">Book 1BHK Clean</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="popular-badge">⭐ Best Value</div>
+      <div class="plan-name">2 BHK Deep Clean</div>
+      <div class="plan-price"><sup>₹</sup>1,299<span class="per"> /visit</span></div>
+      <p class="plan-desc">Complete deep clean for 2BHK home</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> All rooms incl. balcony</li>
+        <li><span class="check">✓</span> Sofa & fan dusting</li>
+        <li><span class="check">✓</span> Kitchen + 1 washroom clean</li>
+        <li><span class="check">✓</span> 3–4 hrs duration</li>
+        <li><span class="check">✓</span> 2 trained cleaners</li>
+      </ul>
+      <button class="btn-plan primary-btn" onclick="openBookForm('Cleaning - 2BHK')">Book 2BHK Clean</button>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">3–4 BHK Premium</div>
+      <div class="plan-price"><sup>₹</sup>1,999<span class="per"> /visit</span></div>
+      <p class="plan-desc">Full-home deep clean with extra team</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> All rooms + terrace</li>
+        <li><span class="check">✓</span> Appliance exterior clean</li>
+        <li><span class="check">✓</span> 2 washrooms included</li>
+        <li><span class="check">✓</span> 4–5 hrs, 3 cleaners</li>
+        <li><span class="check">✓</span> Re-clean guarantee</li>
+      </ul>
+      <button class="btn-plan" onclick="openBookForm('Cleaning - 3/4BHK')">Book Premium</button>
+    </div>
+  </div>
+
+  <div id="pricing-washroom" class="pricing-panel pricing-grid" style="display:none">
+    <div class="pricing-card">
+      <div class="plan-name">Single Washroom</div>
+      <div class="plan-price"><sup>₹</sup>299<span class="per"> /visit</span></div>
+      <p class="plan-desc">One full washroom clean & sanitise</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Floor & tile scrub</li>
+        <li><span class="check">✓</span> Commode disinfection</li>
+        <li><span class="check">✓</span> 45 min duration</li>
+        <li><span class="check">✓</span> Odour treatment</li>
+      </ul>
+      <button class="btn-plan" onclick="openBookForm('Washroom - Single')">Book Single</button>
+    </div>
+    <div class="pricing-card featured">
+      <div class="popular-badge">⭐ Popular</div>
+      <div class="plan-name">2 Washrooms</div>
+      <div class="plan-price"><sup>₹</sup>499<span class="per"> /visit</span></div>
+      <p class="plan-desc">Deep clean for 2 bathrooms at once</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Complete sanitisation</li>
+        <li><span class="check">✓</span> Lime scale & rust removal</li>
+        <li><span class="check">✓</span> Showerhead descale</li>
+        <li><span class="check">✓</span> 90 min duration</li>
+        <li><span class="check">✓</span> Save ₹99 vs individual</li>
+      </ul>
+      <button class="btn-plan primary-btn" onclick="openBookForm('Washroom - Double')">Book 2 Washrooms</button>
+    </div>
+    <div class="pricing-card">
+      <div class="plan-name">Monthly Hygiene Plan</div>
+      <div class="plan-price"><sup>₹</sup>999<span class="per"> /month</span></div>
+      <p class="plan-desc">Weekly washroom clean, 4 visits/month</p>
+      <ul class="plan-features">
+        <li><span class="check">✓</span> Up to 2 washrooms</li>
+        <li><span class="check">✓</span> Scheduled weekly visits</li>
+        <li><span class="check">✓</span> Supplies included</li>
+        <li><span class="check">✓</span> Priority booking</li>
+        <li><span class="check">✓</span> Save ₹197/month</li>
+      </ul>
+      <button class="btn-plan" onclick="openBookForm('Washroom - Monthly')">Book Plan</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-head text-center">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">Booked in under 2 minutes</h2>
+  </div>
+  <div class="how-grid">
+    <div class="how-step">
+      <div class="step-num">1</div>
+      <h3>Choose a Service</h3>
+      <p>Pick cooking, cleaning, or washroom sanitisation. Select your plan and home size.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">2</div>
+      <h3>Pick Date & Time</h3>
+      <p>Same-day slots available. Choose a time that fits your schedule — morning or evening.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">3</div>
+      <h3>We Assign a Pro</h3>
+      <p>A background-verified professional is assigned within minutes. You get a confirmation SMS.</p>
+    </div>
+    <div class="how-step">
+      <div class="step-num">4</div>
+      <h3>Sit Back & Relax</h3>
+      <p>Your pro arrives on time, does the job, and you rate the experience. Simple as that.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BOOK FORM -->
+<section id="book">
+  <div class="book-wrap">
+    <div class="book-info">
+      <div class="section-label">Book Now</div>
+      <h2 class="section-title">Ready to get your home sorted?</h2>
+      <p class="section-sub">Fill in your details and we'll confirm your booking within 10 minutes.</p>
+      <div class="book-perks">
+        <div class="perk">
+          <div class="perk-icon">🛡️</div>
+          <div class="perk-text">
+            <h4>100% Insured Professionals</h4>
+            <p>Every service is fully covered. Any accidental damage is on us.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">🔁</div>
+          <div class="perk-text">
+            <h4>Free Re-do Guarantee</h4>
+            <p>Not happy with the result? We'll redo the job at zero extra cost.</p>
+          </div>
+        </div>
+        <div class="perk">
+          <div class="perk-icon">💳</div>
+          <div class="perk-text">
+            <h4>Pay After the Job</h4>
+            <p>No upfront payment needed. Pay via UPI or card after the service is done.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="book-form">
+      <h3>📋 Book Your Service</h3>
+
+      <div class="form-group">
+        <label>Select Service(s)</label>
+        <div class="service-chips" id="serviceChips">
+          <div class="chip" onclick="toggleChip(this)">🍳 Cooking</div>
+          <div class="chip" onclick="toggleChip(this)">🧹 House Cleaning</div>
+          <div class="chip" onclick="toggleChip(this)">🚿 Washroom Clean</div>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>First Name</label>
+          <input type="text" placeholder="Rahul" id="fname" />
+        </div>
+        <div class="form-group">
+          <label>Last Name</label>
+          <input type="text" placeholder="Sharma" id="lname" />
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="+91 98765 43210" id="phone" />
+        </div>
+        <div class="form-group">
+          <label>City</label>
+          <select id="city">
+            <option value="">Select city</option>
+            <option>Delhi</option>
+            <option>Mumbai</option>
+            <option>Bengaluru</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-group">
+          <label>Preferred Date</label>
+          <input type="date" id="bdate" />
+        </div>
+        <div class="form-group">
+          <label>Preferred Time</label>
+          <select id="btime">
+            <option value="">Select time</option>
+            <option>7:00 AM – 9:00 AM</option>
+            <option>9:00 AM – 12:00 PM</option>
+            <option>12:00 PM – 3:00 PM</option>
+            <option>3:00 PM – 6:00 PM</option>
+            <option>6:00 PM – 9:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label>Home Size</label>
+        <select id="homesize">
+          <option value="">Select size</option>
+          <option>1 BHK</option>
+          <option>2 BHK</option>
+          <option>3 BHK</option>
+          <option>4 BHK or larger</option>
+          <option>Studio / Single Room</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>Any special instructions (optional)</label>
+        <textarea placeholder="E.g. no onion garlic, focus on kitchen, bring eco-friendly supplies..." id="notes"></textarea>
+      </div>
+
+      <button class="form-submit" onclick="submitBooking()">Confirm Booking →</button>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="section-head text-center">
+    <div class="section-label">Customer Love</div>
+    <h2 class="section-title">What our customers say</h2>
+  </div>
+  <div class="reviews-grid">
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"The cook they sent was absolutely wonderful. My family of 5 loved every dish — it tasted just like my mother's cooking. Will book again next week."</p>
+      <div class="reviewer">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar" style="background:#D85A30;">PS</div>
+          <div class="reviewer-info">
+            <strong>Priya Sharma</strong>
+            <span>Delhi · 3 months ago</span>
+          </div>
+        </div>
+        <span class="service-label" style="background:#FFF0E0;color:#E65100;">Cooking</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Our 3BHK had not been deep cleaned in months. The team arrived on time, were professional and thorough. The house looked and smelled brand new. Highly recommend!"</p>
+      <div class="reviewer">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar" style="background:#1D9E75;">AM</div>
+          <div class="reviewer-info">
+            <strong>Arjun Mehta</strong>
+            <span>Mumbai · 1 month ago</span>
+          </div>
+        </div>
+        <span class="service-label" style="background:#E3F2FD;color:#1565C0;">Cleaning</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I was sceptical about a washroom cleaning service but this exceeded all expectations. The tile grout is white again! No bad smells. Worth every rupee."</p>
+      <div class="reviewer">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar" style="background:#7F77DD;">SK</div>
+          <div class="reviewer-info">
+            <strong>Sneha Kulkarni</strong>
+            <span>Bengaluru · 2 weeks ago</span>
+          </div>
+        </div>
+        <span class="service-label" style="background:#F3E5F5;color:#6A1B9A;">Washroom</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"I've been using the monthly cook package for 3 months now. Having a dedicated cook who knows our family's taste is priceless. Worth every rupee."</p>
+      <div class="reviewer">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar" style="background:#BA7517;">RG</div>
+          <div class="reviewer-info">
+            <strong>Rohit Gupta</strong>
+            <span>Delhi · 5 months ago</span>
+          </div>
+        </div>
+        <span class="service-label" style="background:#FFF0E0;color:#E65100;">Monthly Cook</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★☆</div>
+      <p class="review-text">"Very professional service. The cleaning team did a great job on our 2BHK and even pointed out a broken tap we hadn't noticed. Small things like that build real trust."</p>
+      <div class="reviewer">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar" style="background:#1D9E75;">NK</div>
+          <div class="reviewer-info">
+            <strong>Nidhi Kapoor</strong>
+            <span>Mumbai · 3 weeks ago</span>
+          </div>
+        </div>
+        <span class="service-label" style="background:#E3F2FD;color:#1565C0;">Cleaning</span>
+      </div>
+    </div>
+
+    <div class="review-card">
+      <div class="stars">★★★★★</div>
+      <p class="review-text">"Booked for both cooking and washroom clean same day. Both professionals arrived on time and did great work. Booking process was super easy too."</p>
+      <div class="reviewer">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div class="avatar" style="background:#D85A30;">TV</div>
+          <div class="reviewer-info">
+            <strong>Tanvi Verma</strong>
+            <span>Bengaluru · 1 week ago</span>
+          </div>
+        </div>
+        <span class="service-label" style="background:#E1F5EE;color:#085041;">Multi-service</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:#fff;">
+  <div class="section-head text-center">
+    <div class="section-label">Got Questions?</div>
+    <h2 class="section-title">Frequently asked questions</h2>
+  </div>
+  <div class="faq-list">
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        How do I book a service?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Fill in the booking form on this page with your name, contact, service type, date, and time. We'll confirm via SMS within 10 minutes and share the professional's contact details before they arrive.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Are professionals verified and trustworthy?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Yes, all our cooks and cleaning professionals undergo thorough background verification, police checks, and a skill assessment before joining. They carry ID proof on every visit. All services are 100% insured.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Can I book same-day?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">Absolutely! We have same-day availability across all three cities. Morning and evening slots are available. Cooking services can begin within 2 hours of booking; washroom and cleaning services within 3 hours.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        What if I'm not happy with the service?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">We offer a free re-do guarantee. If you're not satisfied, contact us within 24 hours of the service and we'll send a professional back at no extra charge. If the second visit also doesn't meet your expectations, you'll receive a full refund.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Who provides the supplies and ingredients?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">For cleaning and washroom services, all supplies and equipment are brought by our professionals — you don't need to provide anything. For cooking, you can either provide groceries or request us to arrange them at actual cost.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        When and how do I pay?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">No upfront payment is required. You pay after the service is completed, directly to the professional or through our app via UPI, card, or net banking. There are no hidden service charges.</div>
+    </div>
+
+    <div class="faq-item">
+      <button class="faq-q" onclick="toggleFaq(this)">
+        Which cities do you currently serve?
+        <span class="faq-icon">+</span>
+      </button>
+      <div class="faq-a">We are currently live in Delhi NCR, Mumbai, and Bengaluru. We are actively expanding to Pune, Hyderabad, and Chennai. Enter your city in the booking form and we'll notify you as soon as we go live in your area.</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="color:white;">Sparkle<span style="color:#F09C7B;">&</span>Serve</a>
+      <p>Professional home services — cooking, cleaning, and washroom care — brought to your door in minutes.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Home Cooking</a></li>
+        <li><a href="#services">House Cleaning</a></li>
+        <li><a href="#services">Washroom Care</a></li>
+        <li><a href="#pricing">Monthly Plans</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Blog</a></li>
+        <li><a href="#">Press</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Service</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2025 Sparkle & Serve. All rights reserved.</span>
+    <div class="social-links">
+      <a href="#" class="social-btn">📘</a>
+      <a href="#" class="social-btn">📸</a>
+      <a href="#" class="social-btn">🐦</a>
+      <a href="#" class="social-btn">▶️</a>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<script>
+  // Set min date to today
+  const today = new Date().toISOString().split('T')[0];
+  document.getElementById('bdate').min = today;
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 3500);
+  }
+
+  function toggleMobileNav() {
+    document.getElementById('mobileNav').classList.toggle('open');
+  }
+  function closeMobileNav() {
+    document.getElementById('mobileNav').classList.remove('open');
+  }
+
+  function showPricing(type, btn) {
+    document.querySelectorAll('.pricing-panel').forEach(p => p.style.display = 'none');
+    document.querySelectorAll('.ptab').forEach(t => t.classList.remove('active'));
+    document.getElementById('pricing-' + type).style.display = 'grid';
+    btn.classList.add('active');
+  }
+
+  function toggleFaq(btn) {
+    const item = btn.closest('.faq-item');
+    const wasOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!wasOpen) item.classList.add('open');
+  }
+
+  function toggleChip(el) {
+    el.classList.toggle('selected');
+  }
+
+  function openBookForm(service) {
+    document.getElementById('book').scrollIntoView({ behavior: 'smooth' });
+    const chips = document.querySelectorAll('#serviceChips .chip');
+    chips.forEach(c => {
+      if (service.toLowerCase().includes('cook') && c.textContent.includes('Cooking')) c.classList.add('selected');
+      else if (service.toLowerCase().includes('house') || service.toLowerCase().includes('cleaning')) {
+        if (c.textContent.includes('Cleaning')) c.classList.add('selected');
+      }
+      else if (service.toLowerCase().includes('washroom')) {
+        if (c.textContent.includes('Washroom')) c.classList.add('selected');
+      }
+    });
+  }
+
+  function submitBooking() {
+    const fname = document.getElementById('fname').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const city = document.getElementById('city').value;
+    const date = document.getElementById('bdate').value;
+    const time = document.getElementById('btime').value;
+    const selected = [...document.querySelectorAll('#serviceChips .chip.selected')];
+
+    if (!fname) { showToast('⚠️ Please enter your name.'); return; }
+    if (!phone) { showToast('⚠️ Please enter your mobile number.'); return; }
+    if (!city) { showToast('⚠️ Please select your city.'); return; }
+    if (!date) { showToast('⚠️ Please pick a date.'); return; }
+    if (!time) { showToast('⚠️ Please select a time slot.'); return; }
+    if (selected.length === 0) { showToast('⚠️ Please select at least one service.'); return; }
+
+    showToast('✅ Booking confirmed! We\'ll SMS you within 10 minutes, ' + fname + '!');
+
+    // Reset form
+    document.getElementById('fname').value = '';
+    document.getElementById('lname').value = '';
+    document.getElementById('phone').value = '';
+    document.getElementById('city').value = '';
+    document.getElementById('bdate').value = '';
+    document.getElementById('btime').value = '';
+    document.getElementById('notes').value = '';
+    document.getElementById('homesize').value = '';
+    document.querySelectorAll('#serviceChips .chip').forEach(c => c.classList.remove('selected'));
+  }
+
+  // Smooth scroll for all anchor links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // Animate stats on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.service-card, .pricing-card, .review-card, .how-step').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity .5s ease, transform .5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
